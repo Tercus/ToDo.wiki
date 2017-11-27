@@ -11,3 +11,7 @@ Nice error message. I'm not entirely sure as to *why* it appears or *what exactl
 Stupid thing was hard to figure out. You need to define the `xmlns:cs="http://calendarserver.org/ns/"`. Otherwise it won't know what you are looking for. I *think* that the URL isn't really meant as a rule but rather defines what kind of standard is used in interpreting. calenderserver.org seems to be the Apple standard. Not defining it this way results in the server not knowing what getctag is.
 
 Another funny thing about this is that the ctag in the reply can contain an URL. In my case I got the reply `<cs:getctag>http://sabre.io/ns/sync/223</cs:getctag>`. The URL is **not** actually meant to be an URL (it leads nowhere), but apparently getctag requires to be an URL and the developers just used one they knew would work. The ctag is just used as an identifier, so it doesn't matter what the URL is. I read about it [here](https://github.com/sabre-io/dav/issues/706#issuecomment-134245709)
+
+## Long lines
+
+Every entry in a caldav is basically in its own line. But what happens, if that line gets too long? Well, it simply makes a new line. However, this messes up any *easy* way to parse the information. You can read about it [here](https://tools.ietf.org/html/rfc5545#section-3.1). Basically you have to remove a certain set of characters before processing it line by line.
