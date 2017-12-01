@@ -15,3 +15,8 @@ Another funny thing about this is that the ctag in the reply can contain an URL.
 ## Long lines
 
 Every entry in a caldav is basically in its own line. But what happens, if that line gets too long? Well, it simply makes a new line. However, this messes up any *easy* way to parse the information. You can read about it [here](https://tools.ietf.org/html/rfc5545#section-3.1). Basically you have to remove a certain set of characters before processing it line by line.
+
+Luckily you can just remove any occurence of `"\n "`, because that combination is not saved when sent to the caldav server.
+> Any sequence of CRLF followed immediately by a single linear white-space character is ignored (i.e., removed) when processing the content type.
+
+This makes it very easy to unfold the lines
